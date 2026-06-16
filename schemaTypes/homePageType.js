@@ -1,27 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
 
-export const homeHeroSectionType = defineType({
-  name: 'homeHeroSection',
-  title: 'Hero Section',
-  type: 'object',
-  fields: [
-    defineField({name: 'heading', title: 'Main Heading', type: 'string', validation: (r) => r.required()}),
-    defineField({name: 'text', title: 'Text Below Heading', type: 'text', rows: 3}),
-    defineField({name: 'image', title: 'Background Photo (optional)', type: 'image'}),
-    defineField({name: 'button1Text', title: 'First Button Text', type: 'string', initialValue: 'Get Free Quote'}),
-    defineField({name: 'button1Link', title: 'First Button Link', type: 'string', initialValue: '/pages/contact'}),
-    defineField({name: 'button2Text', title: 'Second Button Text', type: 'string', initialValue: 'View All Services'}),
-    defineField({name: 'button2Link', title: 'Second Button Link', type: 'string', initialValue: '/services'}),
-  ],
-  preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Hero Section', subtitle: 'Main hero at top of home page'}
-    },
-  },
-})
-
 export const homeServicesType = defineType({
   name: 'homeServices',
   title: 'Services',
@@ -139,21 +118,74 @@ export const homePageType = defineType({
   name: 'homePage',
   title: 'Home Page',
   type: 'document',
+  groups: [
+    {name: 'hero', title: 'Top Banner', default: true},
+    {name: 'sections', title: 'Page Sections'},
+    {name: 'seo', title: 'Google / SEO'},
+  ],
   fields: [
+    defineField({
+      name: 'heroHeading',
+      title: 'Main Heading',
+      type: 'string',
+      group: 'hero',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'heroText',
+      title: 'Text Below Heading',
+      type: 'text',
+      rows: 3,
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroImage',
+      title: 'Background Photo (optional)',
+      type: 'image',
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroButton1Text',
+      title: 'First Button Text',
+      type: 'string',
+      group: 'hero',
+      initialValue: 'Get Free Quote',
+    }),
+    defineField({
+      name: 'heroButton1Link',
+      title: 'First Button Link',
+      type: 'string',
+      group: 'hero',
+      initialValue: '/pages/contact',
+    }),
+    defineField({
+      name: 'heroButton2Text',
+      title: 'Second Button Text',
+      type: 'string',
+      group: 'hero',
+      initialValue: 'View All Services',
+    }),
+    defineField({
+      name: 'heroButton2Link',
+      title: 'Second Button Link',
+      type: 'string',
+      group: 'hero',
+      initialValue: '/services',
+    }),
     defineField({
       name: 'sections',
       title: 'Page Sections',
       type: 'array',
-      description: 'Add sections, drag to reorder, or remove what you do not need.',
+      group: 'sections',
+      description: 'Add sections below the top banner. Drag to reorder or remove.',
       of: [
-        defineArrayMember({type: 'homeHeroSection'}),
         defineArrayMember({type: 'homeServices'}),
         defineArrayMember({type: 'homeCategories'}),
         defineArrayMember({type: 'homeBlog'}),
         defineArrayMember({type: 'homeContactBanner'}),
       ],
     }),
-    ...seoFields,
+    ...seoFields.map((field) => ({...field, group: 'seo'})),
   ],
   preview: {
     prepare() {

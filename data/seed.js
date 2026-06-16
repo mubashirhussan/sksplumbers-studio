@@ -38,138 +38,101 @@ function categoryDescription(title) {
 
 export const SITE_URL = 'https://plumbers-dubai.com'
 
+const IMAGES = {
+  plumber: 'https://picsum.photos/seed/sks-plumber/800/600',
+  pipes: 'https://picsum.photos/seed/sks-pipes/800/600',
+  drain: 'https://picsum.photos/seed/sks-drain/800/600',
+  pump: 'https://picsum.photos/seed/sks-pump/800/600',
+  heater: 'https://picsum.photos/seed/sks-heater/800/600',
+  commercial: 'https://picsum.photos/seed/sks-commercial/800/600',
+  emergency: 'https://picsum.photos/seed/sks-emergency/800/600',
+  tools: 'https://picsum.photos/seed/sks-tools/800/600',
+  bathroom: 'https://picsum.photos/seed/sks-bathroom/800/600',
+}
+
 export const categories = [
   {
     slug: 'commercial-plumbing',
     title: 'Commercial Plumbing',
     description: categoryDescription('Commercial Plumbing'),
+    imageUrl: IMAGES.commercial,
   },
   {
     slug: 'emergency-plumbing',
     title: 'Emergency Plumbing',
     description: categoryDescription('Emergency Plumbing'),
+    imageUrl: IMAGES.emergency,
   },
   {
     slug: 'general-plumbing-services',
     title: 'General Plumbing Services',
     description: categoryDescription('General Plumbing Services'),
+    imageUrl: IMAGES.pipes,
   },
   {
     slug: 'pump-services',
     title: 'Pump Services',
     description: categoryDescription('Pump Services'),
+    imageUrl: IMAGES.pump,
   },
   {
     slug: 'residential-plumbing',
     title: 'Residential Plumbing',
     description: categoryDescription('Residential Plumbing'),
+    imageUrl: IMAGES.bathroom,
   },
   {
     slug: 'specialized-plumbing-services',
     title: 'Specialized Plumbing Services',
     description: categoryDescription('Specialized Plumbing Services'),
+    imageUrl: IMAGES.tools,
   },
 ]
 
-const serviceCategoryMap = {
-  '247-plumbing-service': 'emergency-plumbing',
-  'affordable-plumbing-service': 'general-plumbing-services',
-  'angle-valve-replacement': 'general-plumbing-services',
-  'apartment-plumbing-repair': 'residential-plumbing',
-  'ariston-water-heater-repair': 'specialized-plumbing-services',
-  'automatic-pump-control-repair': 'pump-services',
-  'bathroom-plumbing': 'residential-plumbing',
-  'blocked-drain-cleaning': 'general-plumbing-services',
-  'boiler-maintenance': 'specialized-plumbing-services',
-  'boiler-repair': 'specialized-plumbing-services',
-  'booster-and-pressure-pump-services': 'pump-services',
-  'booster-pump-repair': 'pump-services',
-  'broken-pipe-replacement': 'general-plumbing-services',
-  'chilled-water-pump-maintenance': 'pump-services',
-  'clogged-pipe-clearing': 'general-plumbing-services',
-  'commercial-plumbing': 'commercial-plumbing',
-  'commercial-pump-station-maintenance': 'pump-services',
-  'copper-pipe-repair': 'general-plumbing-services',
-  'dab-water-pump-repair': 'pump-services',
-  'davey-water-pump-repair': 'pump-services',
-  'dishwasher-plumbing-setup': 'residential-plumbing',
-  'drain-unblocking-service': 'general-plumbing-services',
-  'emergency-pipe-burst-repair': 'emergency-plumbing',
-  'emergency-plumber': 'emergency-plumbing',
-  'fast-plumber-dubai': 'emergency-plumbing',
-  'faucet-installation': 'residential-plumbing',
-  'faucet-repair': 'residential-plumbing',
-  'float-switch-repair': 'pump-services',
-  'garden-plumbing-services': 'residential-plumbing',
-  'grundfos-water-pump-repair': 'pump-services',
-  'hydro-jetting-service': 'specialized-plumbing-services',
-  'industrial-plumbing-services': 'commercial-plumbing',
-  'irrigation-pump-repair': 'pump-services',
-  'kitchen-plumbing-services': 'residential-plumbing',
-  'leaking-water-heater-fix': 'specialized-plumbing-services',
-  'leaking-water-pump-repair': 'pump-services',
-  'licensed-plumber-dubai': 'general-plumbing-services',
-  'low-water-pressure-solutions': 'specialized-plumbing-services',
-  'main-water-line-repair': 'general-plumbing-services',
-  'milano-water-pump-repair': 'pump-services',
-  'noisy-water-pump-fix': 'pump-services',
-  'office-plumbing-services': 'commercial-plumbing',
-  'pedrollo-pump-repair': 'pump-services',
-  'pex-pipe-repair': 'general-plumbing-services',
-  'pipe-leak-repair': 'general-plumbing-services',
-  'pipe-repair-and-replacement': 'general-plumbing-services',
-  'plumbing-fixture-upgrades': 'general-plumbing-services',
-  'plumbing-repair': 'general-plumbing-services',
-  'pressure-pump-installation': 'pump-services',
-  'professional-plumbing-contractor': 'general-plumbing-services',
-  'pvc-pipe-repair': 'general-plumbing-services',
-  'residential-plumbing': 'residential-plumbing',
-  'restaurant-plumbing-service': 'commercial-plumbing',
-  'rooter-service': 'specialized-plumbing-services',
-  'same-day-plumber': 'emergency-plumbing',
-  'sewage-and-sump-pump-services': 'pump-services',
-  'sewage-pump-maintenance': 'pump-services',
-  'shower-repair': 'residential-plumbing',
-  'sink-repair': 'residential-plumbing',
-  'slab-leak-repair': 'specialized-plumbing-services',
-  'stuart-turner-pump-repair': 'pump-services',
-  'submersible-pump-repair': 'pump-services',
-  'sump-pump-repair': 'pump-services',
-  'swimming-pool-pump-repair': 'pump-services',
-  'toilet-installation': 'residential-plumbing',
-  'toilet-repair': 'residential-plumbing',
-  'transfer-pump-repair': 'pump-services',
-  'villa-plumbing-maintenance': 'residential-plumbing',
-  'washing-machine-plumbing-installation': 'residential-plumbing',
-  'water-heater-installation': 'specialized-plumbing-services',
-  'water-heater-repair': 'specialized-plumbing-services',
-  'water-heater-services': 'specialized-plumbing-services',
-  'water-leak-detection': 'specialized-plumbing-services',
-  'water-pressure-regulator-replacement': 'specialized-plumbing-services',
-  'water-pump-installation': 'pump-services',
-  'water-pump-maintenance': 'pump-services',
-  'water-pump-motor-repair': 'pump-services',
-  'water-pump-pressure-switch-replacement': 'pump-services',
-  'water-pump-repair': 'pump-services',
-  'water-pump-replacement': 'pump-services',
-  'water-pump-services': 'pump-services',
-  'water-tank-cleaning': 'specialized-plumbing-services',
-  'water-tank-leak-repair': 'specialized-plumbing-services',
-  'water-tank-pump-repair': 'pump-services',
-  'wilo-pump-repair': 'pump-services',
-}
-
-export const serviceSlugs = Object.keys(serviceCategoryMap)
-
-export const services = serviceSlugs.map((slug) => {
-  const title = slugToTitle(slug)
-  return {
-    slug,
-    title,
-    category: serviceCategoryMap[slug],
-    excerpt: serviceDescription(title),
-  }
-})
+export const services = [
+  {
+    slug: 'emergency-plumber',
+    title: 'Emergency Plumber',
+    category: 'emergency-plumbing',
+    excerpt: serviceDescription('Emergency Plumber'),
+    imageUrl: IMAGES.emergency,
+  },
+  {
+    slug: 'water-pump-repair',
+    title: 'Water Pump Repair',
+    category: 'pump-services',
+    excerpt: serviceDescription('Water Pump Repair'),
+    imageUrl: IMAGES.pump,
+  },
+  {
+    slug: 'drain-unblocking-service',
+    title: 'Drain Unblocking Service',
+    category: 'general-plumbing-services',
+    excerpt: serviceDescription('Drain Unblocking Service'),
+    imageUrl: IMAGES.drain,
+  },
+  {
+    slug: 'water-heater-repair',
+    title: 'Water Heater Repair',
+    category: 'specialized-plumbing-services',
+    excerpt: serviceDescription('Water Heater Repair'),
+    imageUrl: IMAGES.heater,
+  },
+  {
+    slug: 'blocked-drain-cleaning',
+    title: 'Blocked Drain Cleaning',
+    category: 'general-plumbing-services',
+    excerpt: serviceDescription('Blocked Drain Cleaning'),
+    imageUrl: IMAGES.drain,
+  },
+  {
+    slug: '247-plumbing-service',
+    title: '24/7 Plumbing Service',
+    category: 'emergency-plumbing',
+    excerpt: serviceDescription('24/7 Plumbing Service'),
+    imageUrl: IMAGES.plumber,
+  },
+]
 
 export const pages = [
   {
@@ -178,7 +141,7 @@ export const pages = [
     excerpt:
       'SKS Plumbers is a trusted plumbing company in Dubai, delivering professional residential and commercial plumbing services since day one.',
     body: makeBlocks([
-      'SKS Plumbers is one of Dubai\'s most trusted plumbing service providers. We specialize in residential, commercial, and emergency plumbing across all areas of Dubai.',
+      "SKS Plumbers is one of Dubai's most trusted plumbing service providers. We specialize in residential, commercial, and emergency plumbing across all areas of Dubai.",
       'Our team of licensed and experienced plumbers handles everything from routine maintenance to complex pump repairs and water heater installations. We pride ourselves on fast response times, transparent pricing, and quality workmanship.',
       'Whether you need a 24/7 emergency plumber, water pump repair, drain cleaning, or a full bathroom plumbing renovation, SKS Plumbers is here to help.',
     ]),
@@ -202,6 +165,7 @@ export const posts = [
     publishedAt: '2026-02-10T09:00:00.000Z',
     excerpt:
       'Need an emergency plumber in Dubai fast? Learn what to look for — licensing, response time, pricing, and 24/7 availability — before you call.',
+    imageUrl: IMAGES.emergency,
     body: makeBlocks([
       'Plumbing emergencies in Dubai — burst pipes, overflowing toilets, or complete water pump failure — require immediate professional help. Choosing the right emergency plumber can save you time, money, and prevent further property damage.',
       'Always verify that the plumber is licensed and experienced with Dubai properties. Villas, apartments, and commercial buildings in areas like Dubai Marina, JLT, and Downtown have different plumbing systems that require specialist knowledge.',
@@ -215,6 +179,7 @@ export const posts = [
     publishedAt: '2026-02-18T09:00:00.000Z',
     excerpt:
       'Low water pressure, strange noises, or frequent cycling? These are common signs your water pump needs repair in Dubai. Here is what to watch for.',
+    imageUrl: IMAGES.pump,
     body: makeBlocks([
       'Water pumps are essential in many Dubai homes and buildings, especially in villas and properties with rooftop water tanks. When a pump starts failing, the signs often appear gradually before a complete breakdown.',
       'Low water pressure throughout your home is one of the most common warning signs. If showers and taps suddenly lose pressure, your booster pump or pressure switch may need attention.',
@@ -229,6 +194,7 @@ export const posts = [
     publishedAt: '2026-02-25T09:00:00.000Z',
     excerpt:
       'Blocked drains are one of the most common plumbing problems in Dubai. Learn the top causes and how professional drain cleaning can help.',
+    imageUrl: IMAGES.drain,
     body: makeBlocks([
       'Blocked drains are a frequent headache for Dubai homeowners and tenants. From kitchen sinks to bathroom showers, blockages can cause slow drainage, bad odors, and even flooding if left untreated.',
       'In kitchens, grease, food particles, and soap buildup are the main culprits. Pouring cooking oil down the drain is a common mistake that leads to stubborn clogs over time.',
@@ -239,10 +205,11 @@ export const posts = [
   },
   {
     slug: 'water-heater-maintenance-tips-dubai',
-    title: 'Water Heater Maintenance Tips for Dubai\'s Climate',
+    title: "Water Heater Maintenance Tips for Dubai's Climate",
     publishedAt: '2026-03-04T09:00:00.000Z',
     excerpt:
       'Extend the life of your water heater in Dubai with these essential maintenance tips. Prevent leaks, improve efficiency, and avoid costly repairs.',
+    imageUrl: IMAGES.heater,
     body: makeBlocks([
       'Water heaters work hard in Dubai households, providing hot water year-round. Regular maintenance helps prevent leaks, improves energy efficiency, and extends the lifespan of your unit — whether it is an Ariston, storage tank, or instant heater.',
       'Flush your water heater annually to remove sediment buildup. Hard water in Dubai causes mineral deposits inside the tank that reduce heating efficiency and can corrode the tank lining over time.',
@@ -257,6 +224,7 @@ export const posts = [
     publishedAt: '2026-03-11T09:00:00.000Z',
     excerpt:
       'Some plumbing fixes are safe to DIY, but others need a licensed plumber in Dubai. Know when to call a professional to avoid costly damage.',
+    imageUrl: IMAGES.tools,
     body: makeBlocks([
       'It is tempting to fix plumbing problems yourself, especially for minor issues like a dripping tap or a slow drain. However, knowing when to call a professional plumber in Dubai can prevent small problems from becoming expensive disasters.',
       'DIY is generally safe for simple tasks: replacing a shower head, tightening a loose tap handle, or using a plunger on a minor clog. Always turn off the water supply before attempting any repair.',
@@ -271,6 +239,7 @@ export const posts = [
     publishedAt: '2026-03-18T09:00:00.000Z',
     excerpt:
       'A practical plumbing maintenance checklist for Dubai offices, restaurants, and commercial properties. Reduce downtime and avoid emergency repairs.',
+    imageUrl: IMAGES.commercial,
     body: makeBlocks([
       'Commercial plumbing systems in Dubai offices, restaurants, retail spaces, and warehouses face heavy daily use. A proactive maintenance plan reduces downtime, prevents health code violations, and saves money on emergency repairs.',
       'Monthly checks should include inspecting visible pipes for leaks, testing all taps and flush valves, checking water pressure, and ensuring floor drains are clear. Restaurants should pay extra attention to grease traps and kitchen drain lines.',
@@ -281,7 +250,15 @@ export const posts = [
   },
 ]
 
-export function buildCategoryDoc(category) {
+export function imageField(assetId) {
+  if (!assetId) return undefined
+  return {
+    _type: 'image',
+    asset: {_type: 'reference', _ref: assetId},
+  }
+}
+
+export function buildCategoryDoc(category, imageAssetId) {
   const title = category.title
   return {
     _id: `category-${category.slug}`,
@@ -289,6 +266,7 @@ export function buildCategoryDoc(category) {
     title,
     slug: {_type: 'slug', current: category.slug},
     description: category.description,
+    image: imageField(imageAssetId),
     body: makeBlocks([
       category.description,
       `Browse our full range of ${title.toLowerCase()} below. SKS Plumbers serves homes, villas, apartments, offices, and commercial properties across Dubai.`,
@@ -300,7 +278,7 @@ export function buildCategoryDoc(category) {
   }
 }
 
-export function buildServiceDoc(service, categoryId) {
+export function buildServiceDoc(service, categoryId, imageAssetId) {
   const title = service.title
   const excerpt = service.excerpt
   return {
@@ -310,6 +288,7 @@ export function buildServiceDoc(service, categoryId) {
     slug: {_type: 'slug', current: service.slug},
     category: {_type: 'reference', _ref: categoryId},
     excerpt,
+    image: imageField(imageAssetId),
     body: makeBlocks([
       excerpt,
       `Our licensed plumbers in Dubai are trained to handle all types of ${title.toLowerCase()} jobs efficiently and affordably. We use quality parts and modern equipment to ensure long-lasting results.`,
@@ -337,7 +316,7 @@ export function buildPageDoc(page) {
   }
 }
 
-export function buildPostDoc(post) {
+export function buildPostDoc(post, imageAssetId) {
   return {
     _id: `post-${post.slug}`,
     _type: 'post',
@@ -345,6 +324,7 @@ export function buildPostDoc(post) {
     slug: {_type: 'slug', current: post.slug},
     publishedAt: post.publishedAt,
     excerpt: post.excerpt,
+    image: imageField(imageAssetId),
     body: post.body,
     seo: {
       metaTitle: `${post.title} | SKS Plumbers Blog`,
@@ -416,53 +396,44 @@ export const siteHeaderDoc = {
 export const homePageDoc = {
   _id: 'homePage',
   _type: 'homePage',
+  heroHeading: 'Professional Plumbing Services in Dubai',
+  heroText:
+    'Licensed plumbers available 24/7. Emergency repairs, water pump services, drain cleaning & more.',
+  heroButton1Text: 'Get Free Quote',
+  heroButton1Link: '/pages/contact',
+  heroButton2Text: 'View All Services',
+  heroButton2Link: '/services',
   sections: [
-    {
-      _type: 'homeHeroSection',
-      _key: 'hero',
-      heading: 'Professional Plumbing Services in Dubai',
-      text: 'Licensed plumbers available 24/7. Emergency repairs, water pump services, drain cleaning & more.',
-      button1Text: 'Get Free Quote',
-      button1Link: '/pages/contact',
-      button2Text: 'View All Services',
-      button2Link: '/services',
-    },
     {
       _type: 'homeServices',
       _key: 'services',
       heading: 'Our Services',
-      selectedServices: [
-        {_type: 'reference', _ref: 'service-emergency-plumber', _key: 's1'},
-        {_type: 'reference', _ref: 'service-water-pump-repair', _key: 's2'},
-        {_type: 'reference', _ref: 'service-drain-unblocking-service', _key: 's3'},
-        {_type: 'reference', _ref: 'service-water-heater-repair', _key: 's4'},
-        {_type: 'reference', _ref: 'service-blocked-drain-cleaning', _key: 's5'},
-        {_type: 'reference', _ref: 'service-247-plumbing-service', _key: 's6'},
-      ],
+      selectedServices: services.map((s, i) => ({
+        _type: 'reference',
+        _ref: `service-${s.slug}`,
+        _key: `s${i + 1}`,
+      })),
     },
     {
       _type: 'homeCategories',
       _key: 'categories',
       heading: 'Service Categories',
-      selectedCategories: [
-        {_type: 'reference', _ref: 'category-emergency-plumbing', _key: 'c1'},
-        {_type: 'reference', _ref: 'category-residential-plumbing', _key: 'c2'},
-        {_type: 'reference', _ref: 'category-commercial-plumbing', _key: 'c3'},
-        {_type: 'reference', _ref: 'category-pump-services', _key: 'c4'},
-        {_type: 'reference', _ref: 'category-specialized-plumbing-services', _key: 'c5'},
-        {_type: 'reference', _ref: 'category-general-plumbing-services', _key: 'c6'},
-      ],
+      selectedCategories: categories.map((c, i) => ({
+        _type: 'reference',
+        _ref: `category-${c.slug}`,
+        _key: `c${i + 1}`,
+      })),
     },
     {
       _type: 'homeBlog',
       _key: 'blog',
       heading: 'Latest from Blog',
       show: true,
-      selectedPosts: [
-        {_type: 'reference', _ref: 'post-how-to-choose-emergency-plumber-dubai', _key: 'p1'},
-        {_type: 'reference', _ref: 'post-signs-water-pump-needs-repair-dubai', _key: 'p2'},
-        {_type: 'reference', _ref: 'post-common-causes-blocked-drains-dubai', _key: 'p3'},
-      ],
+      selectedPosts: posts.map((p, i) => ({
+        _type: 'reference',
+        _ref: `post-${p.slug}`,
+        _key: `p${i + 1}`,
+      })),
     },
     {
       _type: 'homeContactBanner',

@@ -45,6 +45,31 @@ const client = createClient({
   useCdn: false,
 })
 
+const imageCache = new Map()
+
+async function uploadImage(url, filename) {
+  if (imageCache.has(url)) return imageCache.get(url)
+
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Failed to fetch image: ${url}`)
+
+  const buffer = Buffer.from(await response.arrayBuffer())
+  const asset = await client.assets.upload('image', buffer, {filename})
+  imageCache.set(url, asset._id)
+  return asset._id
+}
+
+async function removeOldDocs(type, keepIds) {
+  const docs = await client.fetch(`*[_type == $type]._id`, {type})
+  const toDelete = docs.filter((id) => !keepIds.includes(id))
+  if (!toDelete.length) return
+
+  for (const id of toDelete) {
+    await client.delete(id)
+    console.log(`  ✗ removed old ${type}: ${id}`)
+  }
+}
+
 async function seed() {
   if (!process.env.SANITY_API_TOKEN) {
     console.error('Error: Set SANITY_API_TOKEN environment variable with write access.')
@@ -62,17 +87,31 @@ async function seed() {
   await client.createOrReplace(siteFooterDoc)
   console.log('  ✓ siteFooter')
 
+  console.log('Uploading images...')
+  for (const url of new Set([
+    ...categories.map((c) => c.imageUrl),
+    ...services.map((s) => s.imageUrl),
+    ...posts.map((p) => p.imageUrl),
+  ])) {
+    await uploadImage(url, url.split('/').pop())
+    console.log(`  ✓ ${url.split('photo-')[1]?.slice(0, 12) || 'image'}`)
+  }
+
   console.log('Seeding categories...')
+  const categoryIds = categories.map((c) => `category-${c.slug}`)
   for (const category of categories) {
-    const doc = buildCategoryDoc(category)
+    const imageId = await uploadImage(category.imageUrl, `${category.slug}.jpg`)
+    const doc = buildCategoryDoc(category, imageId)
     await client.createOrReplace(doc)
     console.log(`  ✓ ${category.slug}`)
   }
 
   console.log('Seeding services...')
+  const serviceIds = services.map((s) => `service-${s.slug}`)
   for (const service of services) {
     const categoryId = `category-${service.category}`
-    const doc = buildServiceDoc(service, categoryId)
+    const imageId = await uploadImage(service.imageUrl, `${service.slug}.jpg`)
+    const doc = buildServiceDoc(service, categoryId, imageId)
     await client.createOrReplace(doc)
     console.log(`  ✓ ${service.slug}`)
   }
@@ -85,8 +124,10 @@ async function seed() {
   }
 
   console.log('Seeding blog posts...')
+  const postIds = posts.map((p) => `post-${p.slug}`)
   for (const post of posts) {
-    const doc = buildPostDoc(post)
+    const imageId = await uploadImage(post.imageUrl, `${post.slug}.jpg`)
+    const doc = buildPostDoc(post, imageId)
     await client.createOrReplace(doc)
     console.log(`  ✓ ${post.slug}`)
   }
@@ -94,6 +135,10 @@ async function seed() {
   console.log('Seeding home page...')
   await client.createOrReplace(homePageDoc)
   console.log('  ✓ homePage')
+
+  await removeOldDocs('category', categoryIds)
+  await removeOldDocs('service', serviceIds)
+  await removeOldDocs('post', postIds)
 
   console.log('\nDone! Seeded:')
   console.log(`  - 1 site settings`)
