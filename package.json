@@ -9,12 +9,14 @@
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
     "dev": "sanity dev",
-    "start": "sanity start"
+    "start": "sanity start",
+    "seed": "node scripts/seed-content.mjs"
   },
   "keywords": [
     "sanity"
   ],
   "dependencies": {
+    "@sanity/client": "^7.6.0",
     "@sanity/vision": "^6.0.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",

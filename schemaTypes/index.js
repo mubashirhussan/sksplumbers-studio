@@ -1,3 +1,21 @@
 import {postType} from './postType'
+import {categoryType} from './categoryType'
+import {serviceType} from './serviceType'
+import {pageType} from './pageType'
+import {siteSettingsType} from './siteSettingsType'
+import {siteHeaderType} from './siteHeaderType'
+import {siteFooterType} from './siteFooterType'
+import {navLinkType, navMenuItemType, footerColumnType} from './objects/navLinkType'
 
-export const schemaTypes = [postType]
+export const schemaTypes = [
+  siteSettingsType,
+  siteHeaderType,
+  siteFooterType,
+  navLinkType,
+  navMenuItemType,
+  footerColumnType,
+  categoryType,
+  serviceType,
+  pageType,
+  postType,
+]

@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {seoFields} from './seoFields'
 
 export const postType = defineType({
   name: 'post',
@@ -23,13 +24,23 @@ export const postType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'excerpt',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
       name: 'image',
       type: 'image',
+      options: {hotspot: true},
     }),
     defineField({
       name: 'body',
       type: 'array',
       of: [{type: 'block'}],
     }),
+    ...seoFields,
   ],
+  preview: {
+    select: {title: 'title', subtitle: 'publishedAt', media: 'image'},
+  },
 })
