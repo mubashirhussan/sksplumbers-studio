@@ -413,6 +413,48 @@ export const siteHeaderDoc = {
   },
 }
 
+export const homePageDoc = {
+  _id: 'homePage',
+  _type: 'homePage',
+  sections: [
+    {
+      _type: 'homeTopBanner',
+      _key: 'banner',
+      heading: 'Professional Plumbing Services in Dubai',
+      text: 'Licensed plumbers available 24/7. Emergency repairs, water pump services, drain cleaning & more.',
+      button1Text: 'Get Free Quote',
+      button1Link: '/pages/contact',
+      button2Text: 'View All Services',
+      button2Link: '/services',
+    },
+    {
+      _type: 'homeServices',
+      _key: 'services',
+      heading: 'Our Services',
+    },
+    {
+      _type: 'homeCategories',
+      _key: 'categories',
+      heading: 'Service Categories',
+    },
+    {
+      _type: 'homeBlog',
+      _key: 'blog',
+      heading: 'Latest from Blog',
+      show: true,
+    },
+    {
+      _type: 'homeContactBanner',
+      _key: 'cta',
+      heading: 'Need a Plumber in Dubai?',
+      description:
+        'SKS Plumbers offers fast, affordable plumbing services across Dubai. Available 24/7 for emergencies.',
+      buttonText: 'Get Free Quote',
+      showPhone: true,
+    },
+  ],
+}
+
 export const siteFooterDoc = {
   _id: 'siteFooter',
   _type: 'siteFooter',

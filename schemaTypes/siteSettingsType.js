@@ -2,69 +2,97 @@ import {defineField, defineType} from 'sanity'
 
 export const siteSettingsType = defineType({
   name: 'siteSettings',
-  title: 'Site Settings',
+  title: 'Contact & Site Info',
   type: 'document',
+  groups: [
+    {name: 'general', title: 'General', default: true},
+    {name: 'contact', title: 'Contact Details'},
+    {name: 'seo', title: 'Google / SEO'},
+  ],
   fields: [
     defineField({
       name: 'siteName',
-      title: 'Site Name',
+      title: 'Website Name',
       type: 'string',
+      group: 'general',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'siteUrl',
-      title: 'Site URL',
+      title: 'Website URL',
       type: 'url',
+      group: 'general',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'tagline',
+      title: 'Tagline',
       type: 'string',
-    }),
-    defineField({
-      name: 'defaultSeoTitle',
-      title: 'Default SEO Title',
-      type: 'string',
-    }),
-    defineField({
-      name: 'defaultSeoDescription',
-      title: 'Default SEO Description',
-      type: 'text',
-      rows: 3,
-    }),
-    defineField({
-      name: 'phone',
-      type: 'string',
-    }),
-    defineField({
-      name: 'email',
-      type: 'string',
-    }),
-    defineField({
-      name: 'address',
-      type: 'text',
-      rows: 2,
-    }),
-    defineField({
-      name: 'city',
-      type: 'string',
+      group: 'general',
     }),
     defineField({
       name: 'logo',
+      title: 'Logo',
       type: 'image',
+      group: 'general',
+    }),
+    defineField({
+      name: 'phone',
+      title: 'Phone Number',
+      type: 'string',
+      group: 'contact',
+    }),
+    defineField({
+      name: 'email',
+      title: 'Email Address',
+      type: 'string',
+      group: 'contact',
+    }),
+    defineField({
+      name: 'address',
+      title: 'Address',
+      type: 'text',
+      rows: 2,
+      group: 'contact',
+    }),
+    defineField({
+      name: 'city',
+      title: 'City',
+      type: 'string',
+      group: 'contact',
+    }),
+    defineField({
+      name: 'defaultSeoTitle',
+      title: 'Google Title',
+      type: 'string',
+      group: 'seo',
+    }),
+    defineField({
+      name: 'defaultSeoDescription',
+      title: 'Google Description',
+      type: 'text',
+      rows: 3,
+      group: 'seo',
     }),
     defineField({
       name: 'socialLinks',
+      title: 'Social Media Links',
       type: 'array',
+      group: 'contact',
       of: [
         {
           type: 'object',
           fields: [
-            {name: 'platform', type: 'string'},
-            {name: 'url', type: 'url'},
+            {name: 'platform', title: 'Platform', type: 'string'},
+            {name: 'url', title: 'Link', type: 'url'},
           ],
         },
       ],
     }),
   ],
+  preview: {
+    prepare() {
+      return {title: 'Contact & Site Info'}
+    },
+  },
 })

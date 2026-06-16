@@ -7,23 +7,18 @@ export const navLinkType = defineType({
   fields: [
     defineField({
       name: 'label',
-      title: 'Label',
+      title: 'Link Text',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'href',
-      title: 'URL',
+      title: 'Link',
       type: 'string',
-      description: 'Internal path (e.g. /services/) or full URL (https://...)',
+      description: 'Example: /services or /pages/contact',
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: 'openInNewTab',
-      title: 'Open in new tab',
-      type: 'boolean',
-      initialValue: false,
-    }),
+    defineField({name: 'openInNewTab', type: 'boolean', hidden: true, initialValue: false}),
   ],
   preview: {
     select: {title: 'label', subtitle: 'href'},
@@ -37,25 +32,20 @@ export const navMenuItemType = defineType({
   fields: [
     defineField({
       name: 'label',
-      title: 'Label',
+      title: 'Menu Text',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'href',
-      title: 'URL',
+      title: 'Link',
       type: 'string',
-      description: 'Parent link URL. Optional if this item only opens a submenu.',
+      description: 'Example: /services — leave empty if this menu only has dropdown links',
     }),
-    defineField({
-      name: 'openInNewTab',
-      title: 'Open in new tab',
-      type: 'boolean',
-      initialValue: false,
-    }),
+    defineField({name: 'openInNewTab', type: 'boolean', hidden: true, initialValue: false}),
     defineField({
       name: 'children',
-      title: 'Submenu Items',
+      title: 'Dropdown Links',
       type: 'array',
       of: [{type: 'navLink'}],
     }),
@@ -66,14 +56,14 @@ export const navMenuItemType = defineType({
       const count = children?.length || 0
       return {
         title,
-        subtitle: count > 0 ? `${subtitle || 'No URL'} · ${count} submenu items` : subtitle,
+        subtitle: count > 0 ? `${count} dropdown links` : subtitle,
       }
     },
   },
   validation: (rule) =>
     rule.custom((item) => {
       if (!item?.href && (!item?.children || item.children.length === 0)) {
-        return 'Add a URL or at least one submenu item'
+        return 'Add a link or at least one dropdown link'
       }
       return true
     }),
@@ -81,12 +71,12 @@ export const navMenuItemType = defineType({
 
 export const footerColumnType = defineType({
   name: 'footerColumn',
-  title: 'Footer Column',
+  title: 'Link Column',
   type: 'object',
   fields: [
     defineField({
       name: 'title',
-      title: 'Column Title',
+      title: 'Column Heading',
       type: 'string',
       validation: (rule) => rule.required(),
     }),

@@ -7,30 +7,31 @@ export const siteFooterType = defineType({
   fields: [
     defineField({
       name: 'brandTitle',
-      title: 'Brand Title',
+      title: 'Company Name',
       type: 'string',
     }),
     defineField({
       name: 'description',
-      title: 'Brand Description',
+      title: 'Short Description',
       type: 'text',
       rows: 3,
     }),
     defineField({
       name: 'columns',
-      title: 'Footer Columns',
+      title: 'Footer Link Columns',
       type: 'array',
       of: [{type: 'footerColumn'}],
+      description: 'Add columns of links shown in the footer',
     }),
     defineField({
       name: 'copyrightText',
       title: 'Copyright Text',
       type: 'string',
-      description: 'Use {year} for current year',
+      description: 'Use {year} where the current year should appear',
     }),
     defineField({
       name: 'bottomNote',
-      title: 'Bottom Bar Note',
+      title: 'Bottom Line Text',
       type: 'string',
     }),
   ],

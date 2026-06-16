@@ -16,6 +16,7 @@ import {
   siteSettingsDoc,
   siteHeaderDoc,
   siteFooterDoc,
+  homePageDoc,
   buildCategoryDoc,
   buildServiceDoc,
   buildPageDoc,
@@ -61,6 +62,10 @@ async function seed() {
   await client.createOrReplace(siteFooterDoc)
   console.log('  ✓ siteFooter')
 
+  console.log('Seeding home page...')
+  await client.createOrReplace(homePageDoc)
+  console.log('  ✓ homePage')
+
   console.log('Seeding categories...')
   for (const category of categories) {
     const doc = buildCategoryDoc(category)
@@ -94,6 +99,7 @@ async function seed() {
   console.log(`  - 1 site settings`)
   console.log(`  - 1 header`)
   console.log(`  - 1 footer`)
+  console.log(`  - 1 home page`)
   console.log(`  - ${categories.length} categories`)
   console.log(`  - ${services.length} services`)
   console.log(`  - ${pages.length} pages`)
