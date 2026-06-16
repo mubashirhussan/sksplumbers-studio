@@ -13,12 +13,14 @@ import {
   homeContactBannerType,
 } from './homePageType'
 import {navLinkType, navMenuItemType, footerColumnType} from './objects/navLinkType'
+import {ctaButtonType} from './objects/ctaButtonType'
 
 export const schemaTypes = [
   siteSettingsType,
   siteHeaderType,
   siteFooterType,
   homePageType,
+  ctaButtonType,
   homeServicesType,
   homeCategoriesType,
   homeBlogType,

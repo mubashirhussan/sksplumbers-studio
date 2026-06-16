@@ -15,7 +15,7 @@ export const navLinkType = defineType({
       name: 'href',
       title: 'Link',
       type: 'string',
-      description: 'Example: /services or /pages/contact',
+      description: 'Example: /services or /contact',
       validation: (rule) => rule.required(),
     }),
     defineField({name: 'openInNewTab', type: 'boolean', hidden: true, initialValue: false}),

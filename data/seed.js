@@ -382,13 +382,13 @@ export const siteHeaderDoc = {
       ],
     },
     {label: 'Blog', href: '/blog/', openInNewTab: false, children: []},
-    {label: 'About', href: '/pages/about/', openInNewTab: false, children: []},
-    {label: 'Contact', href: '/pages/contact/', openInNewTab: false, children: []},
+    {label: 'About', href: '/about/', openInNewTab: false, children: []},
+    {label: 'Contact', href: '/contact/', openInNewTab: false, children: []},
   ],
   ctaButton: {
     enabled: true,
     label: 'Get a Quote',
-    href: '/pages/contact/',
+    href: '/contact/',
     openInNewTab: false,
   },
 }
@@ -399,10 +399,26 @@ export const homePageDoc = {
   heroHeading: 'Professional Plumbing Services in Dubai',
   heroText:
     'Licensed plumbers available 24/7. Emergency repairs, water pump services, drain cleaning & more.',
-  heroButton1Text: 'Get Free Quote',
-  heroButton1Link: '/pages/contact',
-  heroButton2Text: 'View All Services',
-  heroButton2Link: '/services',
+  heroButtons: [
+    {
+      _type: 'ctaButton',
+      _key: 'hero-btn-1',
+      label: 'Get Free Quote',
+      linkType: 'internal',
+      href: '/contact',
+      style: 'primary',
+      openInNewTab: false,
+    },
+    {
+      _type: 'ctaButton',
+      _key: 'hero-btn-2',
+      label: 'View All Services',
+      linkType: 'internal',
+      href: '/services',
+      style: 'secondary',
+      openInNewTab: false,
+    },
+  ],
   sections: [
     {
       _type: 'homeServices',
@@ -461,8 +477,8 @@ export const siteFooterDoc = {
         {label: 'Services', href: '/services/', openInNewTab: false},
         {label: 'Categories', href: '/categories/', openInNewTab: false},
         {label: 'Blog', href: '/blog/', openInNewTab: false},
-        {label: 'About', href: '/pages/about/', openInNewTab: false},
-        {label: 'Contact', href: '/pages/contact/', openInNewTab: false},
+        {label: 'About', href: '/about/', openInNewTab: false},
+        {label: 'Contact', href: '/contact/', openInNewTab: false},
       ],
     },
     {
@@ -478,7 +494,7 @@ export const siteFooterDoc = {
     {
       title: 'Contact',
       links: [
-        {label: 'Contact Form', href: '/pages/contact/', openInNewTab: false},
+        {label: 'Contact Form', href: '/contact/', openInNewTab: false},
         {label: 'Emergency Plumber', href: '/services/emergency-plumber/', openInNewTab: false},
         {label: '24/7 Plumbing Service', href: '/services/247-plumbing-service/', openInNewTab: false},
       ],
