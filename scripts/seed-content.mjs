@@ -62,10 +62,6 @@ async function seed() {
   await client.createOrReplace(siteFooterDoc)
   console.log('  ✓ siteFooter')
 
-  console.log('Seeding home page...')
-  await client.createOrReplace(homePageDoc)
-  console.log('  ✓ homePage')
-
   console.log('Seeding categories...')
   for (const category of categories) {
     const doc = buildCategoryDoc(category)
@@ -94,6 +90,10 @@ async function seed() {
     await client.createOrReplace(doc)
     console.log(`  ✓ ${post.slug}`)
   }
+
+  console.log('Seeding home page...')
+  await client.createOrReplace(homePageDoc)
+  console.log('  ✓ homePage')
 
   console.log('\nDone! Seeded:')
   console.log(`  - 1 site settings`)

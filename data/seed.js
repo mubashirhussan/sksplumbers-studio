@@ -418,8 +418,8 @@ export const homePageDoc = {
   _type: 'homePage',
   sections: [
     {
-      _type: 'homeTopBanner',
-      _key: 'banner',
+      _type: 'homeHeroSection',
+      _key: 'hero',
       heading: 'Professional Plumbing Services in Dubai',
       text: 'Licensed plumbers available 24/7. Emergency repairs, water pump services, drain cleaning & more.',
       button1Text: 'Get Free Quote',
@@ -431,17 +431,38 @@ export const homePageDoc = {
       _type: 'homeServices',
       _key: 'services',
       heading: 'Our Services',
+      selectedServices: [
+        {_type: 'reference', _ref: 'service-emergency-plumber', _key: 's1'},
+        {_type: 'reference', _ref: 'service-water-pump-repair', _key: 's2'},
+        {_type: 'reference', _ref: 'service-drain-unblocking-service', _key: 's3'},
+        {_type: 'reference', _ref: 'service-water-heater-repair', _key: 's4'},
+        {_type: 'reference', _ref: 'service-blocked-drain-cleaning', _key: 's5'},
+        {_type: 'reference', _ref: 'service-247-plumbing-service', _key: 's6'},
+      ],
     },
     {
       _type: 'homeCategories',
       _key: 'categories',
       heading: 'Service Categories',
+      selectedCategories: [
+        {_type: 'reference', _ref: 'category-emergency-plumbing', _key: 'c1'},
+        {_type: 'reference', _ref: 'category-residential-plumbing', _key: 'c2'},
+        {_type: 'reference', _ref: 'category-commercial-plumbing', _key: 'c3'},
+        {_type: 'reference', _ref: 'category-pump-services', _key: 'c4'},
+        {_type: 'reference', _ref: 'category-specialized-plumbing-services', _key: 'c5'},
+        {_type: 'reference', _ref: 'category-general-plumbing-services', _key: 'c6'},
+      ],
     },
     {
       _type: 'homeBlog',
       _key: 'blog',
       heading: 'Latest from Blog',
       show: true,
+      selectedPosts: [
+        {_type: 'reference', _ref: 'post-how-to-choose-emergency-plumber-dubai', _key: 'p1'},
+        {_type: 'reference', _ref: 'post-signs-water-pump-needs-repair-dubai', _key: 'p2'},
+        {_type: 'reference', _ref: 'post-common-causes-blocked-drains-dubai', _key: 'p3'},
+      ],
     },
     {
       _type: 'homeContactBanner',

@@ -1,9 +1,9 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
 
-export const homeTopBannerType = defineType({
-  name: 'homeTopBanner',
-  title: 'Top Banner',
+export const homeHeroSectionType = defineType({
+  name: 'homeHeroSection',
+  title: 'Hero Section',
   type: 'object',
   fields: [
     defineField({name: 'heading', title: 'Main Heading', type: 'string', validation: (r) => r.required()}),
@@ -17,7 +17,7 @@ export const homeTopBannerType = defineType({
   preview: {
     select: {title: 'heading'},
     prepare({title}) {
-      return {title: title || 'Top Banner', subtitle: 'Large banner at top of page'}
+      return {title: title || 'Hero Section', subtitle: 'Main hero at top of home page'}
     },
   },
 })
@@ -32,13 +32,23 @@ export const homeServicesType = defineType({
       title: 'Section Heading',
       type: 'string',
       initialValue: 'Our Services',
-      description: 'Services come from the Services list in the sidebar.',
+    }),
+    defineField({
+      name: 'selectedServices',
+      title: 'Services to Show',
+      type: 'array',
+      of: [{type: 'reference', to: [{type: 'service'}]}],
+      description: 'Pick which services appear on the home page. Drag to reorder. Leave empty to show the first 6 services automatically.',
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Services', subtitle: 'Shows your services'}
+    select: {title: 'heading', count: 'selectedServices'},
+    prepare({title, count}) {
+      const n = count?.length || 0
+      return {
+        title: title || 'Services',
+        subtitle: n > 0 ? `${n} service(s) selected` : 'Auto — first 6 services',
+      }
     },
   },
 })
@@ -53,13 +63,23 @@ export const homeCategoriesType = defineType({
       title: 'Section Heading',
       type: 'string',
       initialValue: 'Service Categories',
-      description: 'Categories come from the Categories list in the sidebar.',
+    }),
+    defineField({
+      name: 'selectedCategories',
+      title: 'Categories to Show',
+      type: 'array',
+      of: [{type: 'reference', to: [{type: 'category'}]}],
+      description: 'Pick which categories appear on the home page. Drag to reorder. Leave empty to show the first 6 categories automatically.',
     }),
   ],
   preview: {
-    select: {title: 'heading'},
-    prepare({title}) {
-      return {title: title || 'Categories', subtitle: 'Shows your categories'}
+    select: {title: 'heading', count: 'selectedCategories'},
+    prepare({title, count}) {
+      const n = count?.length || 0
+      return {
+        title: title || 'Categories',
+        subtitle: n > 0 ? `${n} categor${n === 1 ? 'y' : 'ies'} selected` : 'Auto — first 6 categories',
+      }
     },
   },
 })
@@ -74,14 +94,25 @@ export const homeBlogType = defineType({
       title: 'Section Heading',
       type: 'string',
       initialValue: 'Latest from Blog',
-      description: 'Posts come from Blog Posts in the sidebar.',
     }),
     defineField({name: 'show', title: 'Show this section', type: 'boolean', initialValue: true}),
+    defineField({
+      name: 'selectedPosts',
+      title: 'Blog Posts to Show',
+      type: 'array',
+      of: [{type: 'reference', to: [{type: 'post'}]}],
+      description: 'Pick which blog posts appear on the home page. Drag to reorder. Leave empty to show the 3 latest posts automatically.',
+    }),
   ],
   preview: {
-    select: {title: 'heading', show: 'show'},
-    prepare({title, show}) {
-      return {title: title || 'Blog', subtitle: show === false ? 'Hidden' : 'Shows latest blog posts'}
+    select: {title: 'heading', show: 'show', count: 'selectedPosts'},
+    prepare({title, show, count}) {
+      const n = count?.length || 0
+      const selection = n > 0 ? `${n} post(s) selected` : 'Auto — latest 3 posts'
+      return {
+        title: title || 'Blog',
+        subtitle: show === false ? 'Hidden' : selection,
+      }
     },
   },
 })
@@ -115,7 +146,7 @@ export const homePageType = defineType({
       type: 'array',
       description: 'Add sections, drag to reorder, or remove what you do not need.',
       of: [
-        defineArrayMember({type: 'homeTopBanner'}),
+        defineArrayMember({type: 'homeHeroSection'}),
         defineArrayMember({type: 'homeServices'}),
         defineArrayMember({type: 'homeCategories'}),
         defineArrayMember({type: 'homeBlog'}),

@@ -7,7 +7,7 @@ import {siteHeaderType} from './siteHeaderType'
 import {siteFooterType} from './siteFooterType'
 import {
   homePageType,
-  homeTopBannerType,
+  homeHeroSectionType,
   homeServicesType,
   homeCategoriesType,
   homeBlogType,
@@ -20,7 +20,7 @@ export const schemaTypes = [
   siteHeaderType,
   siteFooterType,
   homePageType,
-  homeTopBannerType,
+  homeHeroSectionType,
   homeServicesType,
   homeCategoriesType,
   homeBlogType,
