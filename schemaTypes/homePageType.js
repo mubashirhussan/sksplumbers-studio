@@ -153,11 +153,32 @@ export const homePageType = defineType({
   ],
   fields: [
     defineField({
-      name: 'heroHeading',
-      title: 'Main Heading',
+      name: 'heroHeadingPrefix',
+      title: 'Heading (before gold text)',
       type: 'string',
       group: 'hero',
-      validation: (r) => r.required(),
+      description: "Example: Dubai's Trusted",
+    }),
+    defineField({
+      name: 'heroHeadingHighlight',
+      title: 'Heading (gold text)',
+      type: 'string',
+      group: 'hero',
+      description: 'Example: Handyman & Maintenance',
+    }),
+    defineField({
+      name: 'heroHeadingSuffix',
+      title: 'Heading (after gold text)',
+      type: 'string',
+      group: 'hero',
+      description: 'Example: Experts',
+    }),
+    defineField({
+      name: 'heroHeading',
+      title: 'Full heading (optional)',
+      type: 'string',
+      group: 'hero',
+      description: 'Used only if the 3 heading parts above are empty',
     }),
     defineField({
       name: 'heroText',
@@ -165,6 +186,14 @@ export const homePageType = defineType({
       type: 'text',
       rows: 3,
       group: 'hero',
+    }),
+    defineField({
+      name: 'heroTextHighlights',
+      title: 'Words to show in gold',
+      type: 'array',
+      group: 'hero',
+      of: [{type: 'string'}],
+      description: 'Example: One Call, Office',
     }),
     defineField({
       name: 'heroImage',

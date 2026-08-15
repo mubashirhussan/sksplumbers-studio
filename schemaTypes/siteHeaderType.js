@@ -9,7 +9,7 @@ export const siteHeaderType = defineType({
       name: 'announcementText',
       title: 'Top Bar Message',
       type: 'string',
-      description: 'Short message shown at the very top of the website',
+      description: 'Not shown in the current website design. Leave empty.',
     }),
     defineField({
       name: 'showPhoneInBar',

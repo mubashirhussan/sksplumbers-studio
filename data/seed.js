@@ -39,15 +39,29 @@ function categoryDescription(title) {
 export const SITE_URL = 'https://handymanmaintenance.com'
 
 const IMAGES = {
-  plumber: 'https://picsum.photos/seed/sks-plumber/800/600',
-  pipes: 'https://picsum.photos/seed/sks-pipes/800/600',
-  drain: 'https://picsum.photos/seed/sks-drain/800/600',
-  pump: 'https://picsum.photos/seed/sks-pump/800/600',
-  heater: 'https://picsum.photos/seed/sks-heater/800/600',
-  commercial: 'https://picsum.photos/seed/sks-commercial/800/600',
-  emergency: 'https://picsum.photos/seed/sks-emergency/800/600',
-  tools: 'https://picsum.photos/seed/sks-tools/800/600',
-  bathroom: 'https://picsum.photos/seed/sks-bathroom/800/600',
+  plumber: 'gallery-pipe-repair.png',
+  plumbing: 'service-plumbing.png',
+  pipes: 'gallery-pipes.png',
+  drain: 'service-drain.png',
+  drainCleaning: 'service-drain-cleaning.png',
+  drainUnblocking: 'service-drain-unblocking.png',
+  pump: 'service-pump.png',
+  heater: 'service-heater.png',
+  commercial: 'service-commercial.png',
+  emergency: 'service-emergency.png',
+  electrical: 'service-electrical.png',
+  ac: 'service-ac.png',
+  painting: 'service-painting.png',
+  carpentry: 'service-carpentry.png',
+  tiles: 'service-tiles.png',
+  plumbing247: 'service-247-plumbing.png',
+  residential: 'service-residential.png',
+  specialized: 'service-specialized.png',
+  about: 'about-plumber-sink.png',
+  skyline: 'dubai-skyline.png',
+  hero: 'hero-section.png',
+  logo: 'logo-mark.png',
+  detail: 'service-detail-plumber.png',
 }
 
 export const categories = [
@@ -67,7 +81,7 @@ export const categories = [
     slug: 'general-plumbing-services',
     title: 'General Plumbing Services',
     description: categoryDescription('General Plumbing Services'),
-    imageUrl: IMAGES.pipes,
+    imageUrl: IMAGES.plumbing,
   },
   {
     slug: 'pump-services',
@@ -79,19 +93,19 @@ export const categories = [
     slug: 'residential-plumbing',
     title: 'Residential Plumbing',
     description: categoryDescription('Residential Plumbing'),
-    imageUrl: IMAGES.bathroom,
+    imageUrl: IMAGES.residential,
   },
   {
     slug: 'specialized-plumbing-services',
     title: 'Specialized Plumbing Services',
     description: categoryDescription('Specialized Plumbing Services'),
-    imageUrl: IMAGES.tools,
+    imageUrl: IMAGES.specialized,
   },
   {
     slug: 'home-maintenance',
     title: 'Home Maintenance',
     description: categoryDescription('Home Maintenance'),
-    imageUrl: IMAGES.tools,
+    imageUrl: IMAGES.plumbing,
   },
 ]
 
@@ -111,6 +125,22 @@ export const services = [
       '24/7 Emergency Callout',
     ],
     excerpt: 'Licensed plumbing for leaks, drains, toilets, and 24/7 emergencies across Dubai.',
+    body: [
+      'Handyman Maintenance provides licensed plumbing for villas, apartments, and offices across Dubai. From a dripping tap to a burst pipe, our technicians arrive with the right parts and give a clear price before work starts.',
+      'We handle leakage and pipe repair, drain unblocking, toilet installation, water pumps, and water heaters. Same-day and 24/7 emergency callouts are available citywide.',
+    ],
+    faqs: [
+      {
+        question: 'How quickly can you respond to plumbing emergencies in Dubai?',
+        answer:
+          'We offer 24/7 emergency plumbing across Dubai with same-day response for urgent leaks, blockages, and burst pipes.',
+      },
+      {
+        question: 'Are your plumbers licensed in Dubai?',
+        answer:
+          'Yes. All Handyman Maintenance plumbers are licensed and experienced, serving homes, offices, and villas across Dubai.',
+      },
+    ],
     imageUrl: IMAGES.plumber,
   },
   {
@@ -119,9 +149,32 @@ export const services = [
     category: 'home-maintenance',
     icon: 'bolt',
     highlights: ['Wiring', 'Light Installation', 'Switches & Sockets'],
-    checklist: ['Wiring & Rewiring', 'Light Installation', 'Switches & Sockets', 'Breaker & Fuse Repair'],
+    checklist: [
+      'Wiring & Rewiring',
+      'Light Installation',
+      'Switches & Sockets',
+      'Breaker & Fuse Repair',
+      'Ceiling Fan Installation',
+      'Electrical Fault Finding',
+    ],
     excerpt: 'Safe electrical wiring, lighting, switches, and socket repairs for homes and offices in Dubai.',
-    imageUrl: IMAGES.tools,
+    body: [
+      'Our electricians handle wiring, lighting, switches, and sockets in Dubai homes, offices, and villas. We diagnose faults, replace damaged fittings, and complete installations to a professional standard.',
+      'Whether you need a new light point, a faulty breaker checked, or extra sockets in a kitchen or office, we provide a clear quote and tidy workmanship.',
+    ],
+    faqs: [
+      {
+        question: 'Do you handle both small electrical repairs and new installations?',
+        answer:
+          'Yes. We install lights, sockets, and switches, and we also repair wiring faults and breakers in homes and offices across Dubai.',
+      },
+      {
+        question: 'Is the work safe for apartments and villas?',
+        answer:
+          'Our electricians follow safe isolation practices and tidy finishing so the job is suitable for occupied homes, villas, and commercial spaces.',
+      },
+    ],
+    imageUrl: IMAGES.electrical,
   },
   {
     slug: 'ac-services',
@@ -129,9 +182,31 @@ export const services = [
     category: 'home-maintenance',
     icon: 'snowflake',
     highlights: ['AC Installation', 'AC Repair', 'AC Cleaning'],
-    checklist: ['AC Installation', 'AC Repair & Gas Top-up', 'AC Cleaning & Servicing', 'Filter Replacement'],
+    checklist: [
+      'AC Installation',
+      'AC Repair & Gas Top-up',
+      'AC Cleaning & Servicing',
+      'Filter Replacement',
+      'Thermostat Issues',
+      'No-Cooling Diagnostics',
+    ],
     excerpt: 'AC installation, repair, and cleaning for split and central units across Dubai.',
-    imageUrl: IMAGES.heater,
+    body: [
+      'Keep your villa, apartment, or office cool with professional AC installation, repair, and cleaning. We service split units and common residential systems used across Dubai.',
+      'If your AC is weak, noisy, leaking, or not cooling, we inspect the unit, explain the fix, and complete the repair or deep clean with clear pricing.',
+    ],
+    faqs: [
+      {
+        question: 'Do you service split AC units in Dubai apartments?',
+        answer: 'Yes. We install, repair, and clean split AC units in apartments, villas, and offices across Dubai.',
+      },
+      {
+        question: 'Can you come the same day if my AC stops cooling?',
+        answer:
+          'Same-day AC repair is available for urgent no-cooling and leak issues, subject to technician availability in your area.',
+      },
+    ],
+    imageUrl: IMAGES.ac,
   },
   {
     slug: 'painting',
@@ -139,9 +214,31 @@ export const services = [
     category: 'home-maintenance',
     icon: 'paint',
     highlights: ['Interior & Exterior', 'Wall Paint', 'Touch-ups'],
-    checklist: ['Interior Painting', 'Exterior Painting', 'Wall Paint & Feature Walls', 'Touch-ups & Patch Repair'],
+    checklist: [
+      'Interior Painting',
+      'Exterior Painting',
+      'Wall Paint & Feature Walls',
+      'Touch-ups & Patch Repair',
+      'Ceiling Painting',
+      'Surface Preparation',
+    ],
     excerpt: 'Interior and exterior painting, wall finishes, and touch-ups for Dubai homes and offices.',
-    imageUrl: IMAGES.bathroom,
+    body: [
+      'Refresh rooms, corridors, and villa exteriors with professional painting. We prepare surfaces, protect furniture and floors, and finish with even coverage.',
+      'From a single-wall touch-up to a full apartment repaint, we help you choose the right finish and complete the work with minimal disruption.',
+    ],
+    faqs: [
+      {
+        question: 'Do you paint both interiors and villa exteriors?',
+        answer: 'Yes. We handle interior rooms, ceilings, and exterior walls, including preparation and touch-ups.',
+      },
+      {
+        question: 'Will you protect furniture and floors during painting?',
+        answer:
+          'We cover floors and furniture, mask fittings, and clean up after the job so your space is ready to use.',
+      },
+    ],
+    imageUrl: IMAGES.painting,
   },
   {
     slug: 'carpentry',
@@ -149,9 +246,31 @@ export const services = [
     category: 'home-maintenance',
     icon: 'saw',
     highlights: ['Door Repair', 'Lock Installation', 'Wardrobes'],
-    checklist: ['Door Repair & Alignment', 'Lock Installation', 'Hinge & Handle Replacement', 'Wardrobe Repairs'],
+    checklist: [
+      'Door Repair & Alignment',
+      'Lock Installation',
+      'Hinge & Handle Replacement',
+      'Wardrobe Repairs',
+      'Shelf & Frame Fixes',
+      'General Joinery',
+    ],
     excerpt: 'Door repair, lock fitting, wardrobes, and general carpentry for Dubai homes and offices.',
-    imageUrl: IMAGES.tools,
+    body: [
+      'Our carpenters repair doors, fit locks, adjust hinges, and work on wardrobes and other joinery in Dubai properties.',
+      'If a door is sticking, a lock needs replacing, or a wardrobe door is off its track, we fix it on site with a clear quote before starting.',
+    ],
+    faqs: [
+      {
+        question: 'Can you repair a sticking door or broken lock the same day?',
+        answer: 'Many door, hinge, and lock jobs are completed on the same visit. We confirm timing when you book.',
+      },
+      {
+        question: 'Do you work on wardrobes and indoor carpentry?',
+        answer:
+          'Yes. We repair wardrobe doors, tracks, shelves, and other indoor carpentry in apartments, villas, and offices.',
+      },
+    ],
+    imageUrl: IMAGES.carpentry,
   },
   {
     slug: 'tiles-gypsum',
@@ -159,9 +278,31 @@ export const services = [
     category: 'home-maintenance',
     icon: 'tiles',
     highlights: ['Tile Fixing', 'Grouting', 'Gypsum Ceiling'],
-    checklist: ['Tile Fixing & Replacement', 'Floor & Wall Tiling', 'Grouting & Re-grouting', 'Gypsum Ceiling Repair'],
+    checklist: [
+      'Tile Fixing & Replacement',
+      'Floor & Wall Tiling',
+      'Grouting & Re-grouting',
+      'Gypsum Ceiling Repair',
+      'Gypsum Patching',
+      'Bathroom & Kitchen Finishes',
+    ],
     excerpt: 'Tile fixing, grouting, and gypsum ceiling repairs for bathrooms, kitchens, and interiors in Dubai.',
-    imageUrl: IMAGES.bathroom,
+    body: [
+      'We fix loose or cracked tiles, refresh grout, and repair gypsum ceilings in bathrooms, kitchens, and living areas.',
+      'Whether a bathroom floor tile has lifted or a gypsum patch needs matching, our team completes a neat repair that blends with the existing finish.',
+    ],
+    faqs: [
+      {
+        question: 'Can you replace a few damaged tiles without redoing the whole floor?',
+        answer:
+          'Yes. We replace individual cracked or hollow tiles and match grout as closely as possible to the existing finish.',
+      },
+      {
+        question: 'Do you repair gypsum ceilings and cornices?',
+        answer: 'We patch gypsum ceilings, repair cracks, and tidy joints so the surface is ready for paint.',
+      },
+    ],
+    imageUrl: IMAGES.tiles,
   },
   {
     slug: 'emergency-plumber',
@@ -188,7 +329,7 @@ export const services = [
     icon: 'drain',
     highlights: ['Kitchen Drains', 'Bathroom Drains', 'Hydro Jetting'],
     excerpt: serviceDescription('Drain Unblocking Service'),
-    imageUrl: IMAGES.drain,
+    imageUrl: IMAGES.drainUnblocking,
   },
   {
     slug: 'water-heater-repair',
@@ -206,7 +347,7 @@ export const services = [
     icon: 'drain',
     highlights: ['Drain Cleaning', 'Odor Removal', 'Camera Inspection'],
     excerpt: serviceDescription('Blocked Drain Cleaning'),
-    imageUrl: IMAGES.drain,
+    imageUrl: IMAGES.drainCleaning,
   },
   {
     slug: '247-plumbing-service',
@@ -215,7 +356,7 @@ export const services = [
     icon: 'clock',
     highlights: ['Night Callouts', 'Weekend Service', 'Urgent Repairs'],
     excerpt: serviceDescription('24/7 Plumbing Service'),
-    imageUrl: IMAGES.plumber,
+    imageUrl: IMAGES.plumbing247,
   },
 ]
 
@@ -233,6 +374,7 @@ export const pages = [
     visionTitle: 'Our Vision',
     visionText:
       "To be Dubai's most reliable plumbing partner — known for 24/7 emergency response, skilled workmanship, and transparent pricing.",
+    imageUrl: IMAGES.about,
     body: makeBlocks([
       "Handyman Maintenance is one of Dubai's most trusted plumbing service providers. We specialize in residential, commercial, and emergency plumbing across all areas of Dubai.",
       'Our team of licensed and experienced plumbers handles everything from routine maintenance to complex pump repairs and water heater installations. We pride ourselves on fast response times, transparent pricing, and quality workmanship.',
@@ -267,6 +409,7 @@ export const pages = [
     bannerSubtitle: 'Licensed plumbers covering homes and businesses across Dubai',
     eyebrow: 'Dubai Coverage',
     excerpt: 'Handyman Maintenance serves communities across Dubai.',
+    imageUrl: IMAGES.skyline,
     body: makeBlocks([]),
   },
   {
@@ -358,7 +501,7 @@ export const posts = [
     publishedAt: '2026-03-11T09:00:00.000Z',
     excerpt:
       'Some plumbing fixes are safe to DIY, but others need a licensed plumber in Dubai. Know when to call a professional to avoid costly damage.',
-    imageUrl: IMAGES.tools,
+    imageUrl: IMAGES.detail,
     body: makeBlocks([
       'It is tempting to fix plumbing problems yourself, especially for minor issues like a dripping tap or a slow drain. However, knowing when to call a professional plumber in Dubai can prevent small problems from becoming expensive disasters.',
       'DIY is generally safe for simple tasks: replacing a shower head, tightening a loose tap handle, or using a plunger on a minor clog. Always turn off the water supply before attempting any repair.',
@@ -384,11 +527,12 @@ export const posts = [
   },
 ]
 
-export function imageField(assetId) {
+export function imageField(assetId, alt) {
   if (!assetId) return undefined
   return {
     _type: 'image',
     asset: {_type: 'reference', _ref: assetId},
+    ...(alt ? {alt} : {}),
   }
 }
 
@@ -432,11 +576,15 @@ export function buildServiceDoc(service, categoryId, imageAssetId) {
       question: faq.question,
       answer: faq.answer,
     })),
-    body: makeBlocks([
-      excerpt,
-      `Our licensed plumbers in Dubai are trained to handle all types of ${title.toLowerCase()} jobs efficiently and affordably. We use quality parts and modern equipment to ensure long-lasting results.`,
-      `Contact Handyman Maintenance today for a free quote on ${title.toLowerCase()} in Dubai. Same-day service available.`,
-    ]),
+    body: makeBlocks(
+      service.body?.length
+        ? service.body
+        : [
+            excerpt,
+            `Our licensed technicians in Dubai are trained to handle all types of ${title.toLowerCase()} jobs efficiently and affordably. We use quality parts and modern equipment to ensure long-lasting results.`,
+            `Contact Handyman Maintenance today for a free quote on ${title.toLowerCase()} in Dubai. Same-day service available.`,
+          ],
+    ),
     seo: {
       metaTitle: `${title} Dubai | Handyman Maintenance`,
       metaDescription: excerpt.slice(0, 160),
@@ -444,7 +592,7 @@ export function buildServiceDoc(service, categoryId, imageAssetId) {
   }
 }
 
-export function buildPageDoc(page) {
+export function buildPageDoc(page, imageAssetId) {
   return {
     _id: `page-${page.slug}`,
     _type: 'page',
@@ -459,6 +607,7 @@ export function buildPageDoc(page) {
     visionText: page.visionText,
     quoteFormTitle: page.quoteFormTitle,
     quoteFormSubmitLabel: page.quoteFormSubmitLabel,
+    image: imageField(imageAssetId),
     body: page.body,
     seo: {
       metaTitle: `${page.title} | Handyman Maintenance Dubai`,
@@ -597,7 +746,7 @@ export const siteSettingsDoc = {
 export const siteHeaderDoc = {
   _id: 'siteHeader',
   _type: 'siteHeader',
-  announcementText: '24/7 Emergency Service',
+  announcementText: '',
   showPhoneInBar: true,
   logoPrimary: 'Handyman',
   logoSecondary: 'Maintenance',
@@ -635,8 +784,12 @@ export const siteHeaderDoc = {
 export const homePageDoc = {
   _id: 'homePage',
   _type: 'homePage',
+  heroHeadingPrefix: "Dubai's Trusted",
+  heroHeadingHighlight: 'Handyman & Maintenance',
+  heroHeadingSuffix: 'Experts',
   heroHeading: "Dubai's Trusted Handyman & Maintenance Experts",
   heroText: 'One Call for All Your Home, Office & Villa Maintenance Needs.',
+  heroTextHighlights: ['One Call', 'Office'],
   heroButtons: [
     {
       _type: 'ctaButton',
@@ -721,6 +874,25 @@ export const homePageDoc = {
   ],
 }
 
+export const galleryImages = [
+  {file: 'gallery-pipe-repair.png', alt: 'Pipe leak repair in Dubai', category: 'plumbing'},
+  {file: 'gallery-toilet.png', alt: 'Toilet installation', category: 'residential'},
+  {file: 'gallery-drain.png', alt: 'Kitchen drain cleaning', category: 'drains'},
+  {file: 'gallery-shower.png', alt: 'Shower mixer replacement', category: 'residential'},
+  {file: 'gallery-pump.png', alt: 'Water pump servicing', category: 'pumps'},
+  {file: 'gallery-heater.png', alt: 'Water heater installation', category: 'heaters'},
+  {file: 'gallery-pipes.png', alt: 'Copper and PVC pipe work', category: 'plumbing'},
+  {file: 'gallery-leak.png', alt: 'Bathroom leak detection', category: 'emergency'},
+  {file: 'service-plumbing.png', alt: 'Under-sink plumbing repair', category: 'plumbing'},
+  {file: 'service-emergency.png', alt: 'Emergency plumber callout', category: 'emergency'},
+  {file: 'service-pump.png', alt: 'Industrial water pump repair', category: 'pumps'},
+  {file: 'service-drain.png', alt: 'Professional drain unblocking', category: 'drains'},
+  {file: 'service-heater.png', alt: 'Electric water heater repair', category: 'heaters'},
+  {file: 'service-residential.png', alt: 'Bathroom faucet installation', category: 'residential'},
+  {file: 'service-commercial.png', alt: 'Commercial plumbing maintenance', category: 'commercial'},
+  {file: 'service-specialized.png', alt: 'Specialized leak detection', category: 'emergency'},
+]
+
 export const galleryPageDoc = {
   _id: 'galleryPage',
   _type: 'galleryPage',
@@ -749,7 +921,7 @@ export const siteFooterDoc = {
   _type: 'siteFooter',
   brandTitle: 'Handyman Maintenance Dubai',
   description:
-    'Professional plumbing services in Dubai. Licensed plumbers available 24/7 for emergencies, repairs, and installations.',
+    'Professional handyman and maintenance services in Dubai. Plumbing, electrical, AC, painting, carpentry, and more — available 24/7.',
   columns: [
     {
       title: 'Quick Links',
@@ -785,4 +957,4 @@ export const siteFooterDoc = {
   bottomNote: 'Licensed Plumbing Services in Dubai, UAE',
 }
 
-export {slugToTitle, makeBlocks, serviceDescription, categoryDescription}
+export {slugToTitle, makeBlocks, serviceDescription, categoryDescription, IMAGES}
