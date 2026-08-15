@@ -21,19 +21,30 @@ export const siteHeaderType = defineType({
       name: 'logoPrimary',
       title: 'Logo Text (main)',
       type: 'string',
-      description: 'Example: SKS',
     }),
     defineField({
       name: 'logoSecondary',
       title: 'Logo Text (secondary)',
       type: 'string',
-      description: 'Example: Plumbers Dubai',
+    }),
+    defineField({
+      name: 'logoTagline',
+      title: 'Logo small line',
+      type: 'string',
+      description: 'Example: - DUBAI -',
     }),
     defineField({
       name: 'logoImage',
-      title: 'Logo Image (optional)',
+      title: 'Logo Image',
       type: 'image',
-      description: 'If you upload a logo image, it replaces the text logo',
+      description: 'If you upload a logo image, it replaces the icon. Text still shows beside it unless you hide it.',
+      fields: [{name: 'alt', title: 'Alt text', type: 'string'}],
+    }),
+    defineField({
+      name: 'hideLogoText',
+      title: 'Hide logo text (image only)',
+      type: 'boolean',
+      initialValue: false,
     }),
     defineField({
       name: 'menuItems',
@@ -44,11 +55,25 @@ export const siteHeaderType = defineType({
     }),
     defineField({
       name: 'ctaButton',
-      title: 'Quote Button (top right)',
+      title: 'Header button (top right)',
       type: 'object',
       fields: [
         defineField({name: 'enabled', title: 'Show this button', type: 'boolean', initialValue: true}),
         defineField({name: 'label', title: 'Button text', type: 'string'}),
+        defineField({
+          name: 'linkType',
+          title: 'Link type',
+          type: 'string',
+          options: {
+            list: [
+              {title: 'Phone Call', value: 'phone'},
+              {title: 'WhatsApp', value: 'whatsapp'},
+              {title: 'Internal Page', value: 'internal'},
+              {title: 'External Website', value: 'external'},
+            ],
+          },
+          initialValue: 'phone',
+        }),
         defineField({name: 'href', title: 'Button link', type: 'string'}),
       ],
     }),

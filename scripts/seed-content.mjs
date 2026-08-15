@@ -17,6 +17,7 @@ import {
   siteHeaderDoc,
   siteFooterDoc,
   homePageDoc,
+  galleryPageDoc,
   buildCategoryDoc,
   buildServiceDoc,
   buildPageDoc,
@@ -24,9 +25,11 @@ import {
 } from '../data/seed.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const envPath = join(__dirname, '..', '.env.local')
-if (!process.env.SANITY_API_TOKEN && existsSync(envPath)) {
-  const env = readFileSync(envPath, 'utf8')
+const envPathLocal = join(__dirname, '..', '.env.local')
+const envPath = join(__dirname, '..', '.env')
+for (const filePath of [envPathLocal, envPath]) {
+  if (process.env.SANITY_API_TOKEN || !existsSync(filePath)) continue
+  const env = readFileSync(filePath, 'utf8')
   for (const line of env.split('\n')) {
     const trimmed = line.trim()
     if (!trimmed || trimmed.startsWith('#')) continue
@@ -136,6 +139,10 @@ async function seed() {
   await client.createOrReplace(homePageDoc)
   console.log('  ✓ homePage')
 
+  console.log('Seeding gallery page...')
+  await client.createOrReplace(galleryPageDoc)
+  console.log('  ✓ galleryPage')
+
   await removeOldDocs('category', categoryIds)
   await removeOldDocs('service', serviceIds)
   await removeOldDocs('post', postIds)
@@ -145,6 +152,7 @@ async function seed() {
   console.log(`  - 1 header`)
   console.log(`  - 1 footer`)
   console.log(`  - 1 home page`)
+  console.log(`  - 1 gallery page`)
   console.log(`  - ${categories.length} categories`)
   console.log(`  - ${services.length} services`)
   console.log(`  - ${pages.length} pages`)

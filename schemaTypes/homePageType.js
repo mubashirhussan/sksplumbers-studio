@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
+import {iconField} from './objects/iconField'
 
 export const homeServicesType = defineType({
   name: 'homeServices',
@@ -10,7 +11,16 @@ export const homeServicesType = defineType({
       name: 'heading',
       title: 'Section Heading',
       type: 'string',
-      initialValue: 'Our Services',
+    }),
+    defineField({
+      name: 'viewAllLabel',
+      title: 'View all button text',
+      type: 'string',
+    }),
+    defineField({
+      name: 'viewAllHref',
+      title: 'View all button link',
+      type: 'string',
     }),
     defineField({
       name: 'selectedServices',
@@ -41,7 +51,6 @@ export const homeCategoriesType = defineType({
       name: 'heading',
       title: 'Section Heading',
       type: 'string',
-      initialValue: 'Service Categories',
     }),
     defineField({
       name: 'selectedCategories',
@@ -72,7 +81,6 @@ export const homeBlogType = defineType({
       name: 'heading',
       title: 'Section Heading',
       type: 'string',
-      initialValue: 'Latest from Blog',
     }),
     defineField({name: 'show', title: 'Show this section', type: 'boolean', initialValue: true}),
     defineField({
@@ -101,15 +109,35 @@ export const homeContactBannerType = defineType({
   title: 'Contact Banner',
   type: 'object',
   fields: [
-    defineField({name: 'heading', title: 'Heading', type: 'string', initialValue: 'Need a Plumber in Dubai?'}),
+    defineField({name: 'heading', title: 'Heading', type: 'string'}),
     defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
-    defineField({name: 'buttonText', title: 'Button Text', type: 'string', initialValue: 'Get Free Quote'}),
+    defineField({name: 'buttonText', title: 'Button Text', type: 'string'}),
+    defineField({name: 'buttonHref', title: 'Button link', type: 'string'}),
     defineField({name: 'showPhone', title: 'Show Phone Number Button', type: 'boolean', initialValue: true}),
   ],
   preview: {
     select: {title: 'heading'},
     prepare({title}) {
       return {title: title || 'Contact Banner', subtitle: 'Call-to-action at bottom'}
+    },
+  },
+})
+
+export const homeTrustType = defineType({
+  name: 'homeTrust',
+  title: 'Trust Bar',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'heading',
+      title: 'Optional heading',
+      type: 'string',
+      description: 'Leave empty to use the trust items from Contact & Site Info',
+    }),
+  ],
+  preview: {
+    prepare() {
+      return {title: 'Trust Bar', subtitle: 'Uses items from Contact & Site Info'}
     },
   },
 })
@@ -140,9 +168,11 @@ export const homePageType = defineType({
     }),
     defineField({
       name: 'heroImage',
-      title: 'Background Photo (optional)',
+      title: 'Background Photo',
       type: 'image',
       group: 'hero',
+      options: {hotspot: true},
+      fields: [{name: 'alt', title: 'Alt text', type: 'string'}],
     }),
     defineField({
       name: 'heroButtons',
@@ -150,7 +180,27 @@ export const homePageType = defineType({
       type: 'array',
       group: 'hero',
       of: [{type: 'ctaButton'}],
-      description: 'Add one or more buttons. Primary = filled, Secondary = outline.',
+      description: 'Add Call, WhatsApp, or page links. Primary = filled, Secondary = outline.',
+    }),
+    defineField({
+      name: 'heroTrust',
+      title: 'Trust points under buttons',
+      type: 'array',
+      group: 'hero',
+      of: [{type: 'trustItem'}],
+    }),
+    defineField({
+      name: 'emergencyCard',
+      title: 'Emergency card (bottom right)',
+      type: 'object',
+      group: 'hero',
+      fields: [
+        {name: 'enabled', title: 'Show this card', type: 'boolean', initialValue: true},
+        {name: 'title', title: 'Title', type: 'string'},
+        {name: 'subtitle', title: 'Subtitle', type: 'string'},
+        {name: 'badge', title: 'Badge text', type: 'string'},
+        iconField(),
+      ],
     }),
     defineField({
       name: 'sections',
@@ -160,6 +210,7 @@ export const homePageType = defineType({
       description: 'Add sections below the top banner. Drag to reorder or remove.',
       of: [
         defineArrayMember({type: 'homeServices'}),
+        defineArrayMember({type: 'homeTrust'}),
         defineArrayMember({type: 'homeCategories'}),
         defineArrayMember({type: 'homeBlog'}),
         defineArrayMember({type: 'homeContactBanner'}),

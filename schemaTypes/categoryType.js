@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
+import {richImageFields} from './objects/sharedObjects'
 
 export const categoryType = defineType({
   name: 'category',
@@ -27,16 +28,20 @@ export const categoryType = defineType({
       name: 'image',
       type: 'image',
       options: {hotspot: true},
+      fields: richImageFields,
     }),
     defineField({
       name: 'body',
       title: 'Content',
       type: 'array',
-      of: [{type: 'block'}],
+      of: [
+        {type: 'block'},
+        {type: 'image', options: {hotspot: true}, fields: richImageFields},
+      ],
     }),
     ...seoFields,
   ],
   preview: {
-    select: {title: 'title', subtitle: 'slug.current'},
+    select: {title: 'title', subtitle: 'slug.current', media: 'image'},
   },
 })

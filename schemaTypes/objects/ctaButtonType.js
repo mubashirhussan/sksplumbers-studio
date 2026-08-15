@@ -19,6 +19,8 @@ export const ctaButtonType = defineType({
         list: [
           {title: 'Internal Page', value: 'internal'},
           {title: 'External Website', value: 'external'},
+          {title: 'Phone Call', value: 'phone'},
+          {title: 'WhatsApp', value: 'whatsapp'},
         ],
         layout: 'radio',
       },
@@ -28,8 +30,15 @@ export const ctaButtonType = defineType({
       name: 'href',
       title: 'Link',
       type: 'string',
-      description: 'Internal: /services or /contact — External: https://example.com',
-      validation: (rule) => rule.required(),
+      description: 'Internal: /services or /contact — External: https://example.com. Not needed for Phone or WhatsApp.',
+      hidden: ({parent}) => parent?.linkType === 'phone' || parent?.linkType === 'whatsapp',
+      validation: (rule) =>
+        rule.custom((href, context) => {
+          const type = context.parent?.linkType
+          if (type === 'phone' || type === 'whatsapp') return true
+          if (!href) return 'Add a link'
+          return true
+        }),
     }),
     defineField({
       name: 'style',
@@ -49,7 +58,7 @@ export const ctaButtonType = defineType({
       title: 'Open in New Tab',
       type: 'boolean',
       initialValue: false,
-      hidden: ({parent}) => parent?.linkType !== 'external',
+      hidden: ({parent}) => parent?.linkType === 'internal' || parent?.linkType === 'phone',
     }),
   ],
   preview: {
@@ -57,7 +66,7 @@ export const ctaButtonType = defineType({
     prepare({title, style, linkType, href}) {
       return {
         title: title || 'Button',
-        subtitle: `${style || 'primary'} · ${linkType || 'internal'} · ${href || ''}`,
+        subtitle: `${style || 'primary'} · ${linkType || 'internal'} · ${href || linkType || ''}`,
       }
     },
   },

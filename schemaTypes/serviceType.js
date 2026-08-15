@@ -1,5 +1,12 @@
 import {defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
+import {iconField} from './objects/iconField'
+import {richImageFields} from './objects/sharedObjects'
+
+const bodyOf = [
+  {type: 'block'},
+  {type: 'image', options: {hotspot: true}, fields: richImageFields},
+]
 
 export const serviceType = defineType({
   name: 'service',
@@ -22,8 +29,8 @@ export const serviceType = defineType({
       title: 'Category',
       type: 'reference',
       to: [{type: 'category'}],
-      validation: (rule) => rule.required(),
     }),
+    iconField(),
     defineField({
       name: 'excerpt',
       title: 'Excerpt',
@@ -34,12 +41,32 @@ export const serviceType = defineType({
       name: 'image',
       type: 'image',
       options: {hotspot: true},
+      fields: richImageFields,
+    }),
+    defineField({
+      name: 'highlights',
+      title: 'Home card bullet points',
+      type: 'array',
+      of: [{type: 'string'}],
+      description: 'Short list shown on the home page service card',
+    }),
+    defineField({
+      name: 'checklist',
+      title: 'What we cover',
+      type: 'array',
+      of: [{type: 'string'}],
+    }),
+    defineField({
+      name: 'faqs',
+      title: 'FAQs',
+      type: 'array',
+      of: [{type: 'faqItem'}],
     }),
     defineField({
       name: 'body',
       title: 'Content',
       type: 'array',
-      of: [{type: 'block'}],
+      of: bodyOf,
     }),
     ...seoFields,
   ],

@@ -14,6 +14,9 @@ export default (S) =>
       S.listItem()
         .title('Contact & Site Info')
         .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
+      S.listItem()
+        .title('Gallery Page')
+        .child(S.document().schemaType('galleryPage').documentId('galleryPage')),
       S.divider(),
       S.documentTypeListItem('service').title('Services'),
       S.documentTypeListItem('category').title('Categories'),
@@ -25,4 +28,19 @@ export default (S) =>
       S.listItem()
         .title('Contact Page')
         .child(S.document().schemaType('page').documentId('page-contact')),
+      S.listItem()
+        .title('Why Choose Us')
+        .child(S.document().schemaType('page').documentId('page-why-choose-us')),
+      S.listItem()
+        .title('Service Areas')
+        .child(S.document().schemaType('page').documentId('page-service-areas')),
+      S.listItem()
+        .title('Services Listing')
+        .child(S.document().schemaType('page').documentId('page-services')),
+      S.listItem()
+        .title('Categories Listing')
+        .child(S.document().schemaType('page').documentId('page-categories')),
+      S.listItem()
+        .title('Blog Listing')
+        .child(S.document().schemaType('page').documentId('page-blog')),
     ])
