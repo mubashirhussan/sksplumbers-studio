@@ -36,7 +36,7 @@ function categoryDescription(title) {
   return `Expert ${title.toLowerCase()} in Dubai. Handyman Maintenance provides reliable, affordable plumbing solutions with 24/7 emergency support across all areas of Dubai.`
 }
 
-export const SITE_URL = 'https://handymanmaintenance.com'
+export const SITE_URL = 'https://handymanmaintenance.ae'
 
 const IMAGES = {
   plumber: 'gallery-pipe-repair.png',

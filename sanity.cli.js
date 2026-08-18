@@ -5,6 +5,7 @@ export default defineCliConfig({
     projectId: 'yk2toi4y',
     dataset: 'production',
   },
+  studioHost: 'handymanmaintenance',
   deployment: {
     /**
      * Enable auto-updates for studios.

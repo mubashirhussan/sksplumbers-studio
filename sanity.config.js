@@ -5,7 +5,7 @@ import structure from './structure'
 
 export default defineConfig({
   name: 'default',
-  title: 'sksplumbers',
+  title: 'Handyman Maintenance',
 
   projectId: 'yk2toi4y',
   dataset: 'production',
