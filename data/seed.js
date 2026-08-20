@@ -751,6 +751,7 @@ export const siteHeaderDoc = {
   logoPrimary: 'Handyman',
   logoSecondary: 'Maintenance',
   logoTagline: '- DUBAI -',
+  hideLogoText: true,
   menuItems: [
     {label: 'Home', href: '/', openInNewTab: false, children: []},
     {
