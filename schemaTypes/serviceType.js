@@ -33,9 +33,10 @@ export const serviceType = defineType({
     iconField(),
     defineField({
       name: 'excerpt',
-      title: 'Excerpt',
+      title: 'Short description',
       type: 'text',
       rows: 3,
+      description: 'Shown on home page service cards and service listings',
     }),
     defineField({
       name: 'image',
