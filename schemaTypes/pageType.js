@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
 import {richImageFields} from './objects/sharedObjects'
+import {portableBodyOf} from './objects/portableBody'
 
 export const pageType = defineType({
   name: 'page',
@@ -62,10 +63,7 @@ export const pageType = defineType({
       title: 'Page Content',
       type: 'array',
       group: 'content',
-      of: [
-        {type: 'block'},
-        {type: 'image', options: {hotspot: true}, fields: richImageFields},
-      ],
+      of: portableBodyOf,
     }),
     defineField({
       name: 'missionTitle',

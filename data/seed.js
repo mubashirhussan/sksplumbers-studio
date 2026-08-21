@@ -36,7 +36,7 @@ function categoryDescription(title) {
   return `Expert ${title.toLowerCase()} in Dubai. Handyman Maintenance provides reliable, affordable plumbing solutions with 24/7 emergency support across all areas of Dubai.`
 }
 
-export const SITE_URL = 'https://handymanmaintenance.ae'
+export const SITE_URL = 'https://www.handymanmaintenance.ae'
 
 const IMAGES = {
   plumber: 'gallery-pipe-repair.png',
@@ -767,10 +767,21 @@ export const siteHeaderDoc = {
         {label: 'Tiles & Gypsum', href: '/services/tiles-gypsum/', openInNewTab: false},
       ],
     },
+    {
+      label: 'Categories',
+      href: '/categories/',
+      openInNewTab: false,
+      children: categories.map((c) => ({
+        label: c.title,
+        href: `/categories/${c.slug}/`,
+        openInNewTab: false,
+      })),
+    },
     {label: 'About Us', href: '/about/', openInNewTab: false, children: []},
     {label: 'Why Choose Us', href: '/why-choose-us/', openInNewTab: false, children: []},
     {label: 'Service Areas', href: '/service-areas/', openInNewTab: false, children: []},
     {label: 'Gallery', href: '/gallery/', openInNewTab: false, children: []},
+    {label: 'Blog', href: '/blog/', openInNewTab: false, children: []},
     {label: 'Contact Us', href: '/contact/', openInNewTab: false, children: []},
   ],
   ctaButton: {
@@ -954,27 +965,6 @@ export const homePageDoc = {
       useSiteAreas: true,
       buttonText: 'View All Areas',
       buttonHref: '/service-areas/',
-    },
-    {
-      _type: 'homeCategories',
-      _key: 'categories',
-      heading: 'Service Categories',
-      selectedCategories: categories.map((c, i) => ({
-        _type: 'reference',
-        _ref: `category-${c.slug}`,
-        _key: `c${i + 1}`,
-      })),
-    },
-    {
-      _type: 'homeBlog',
-      _key: 'blog',
-      heading: 'Latest from Blog',
-      show: true,
-      selectedPosts: posts.map((p, i) => ({
-        _type: 'reference',
-        _ref: `post-${p.slug}`,
-        _key: `p${i + 1}`,
-      })),
     },
     {
       _type: 'homeContact',

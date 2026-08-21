@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
 import {richImageFields} from './objects/sharedObjects'
+import {portableBodyOf} from './objects/portableBody'
 
 export const postType = defineType({
   name: 'post',
@@ -39,10 +40,7 @@ export const postType = defineType({
       name: 'body',
       title: 'Content',
       type: 'array',
-      of: [
-        {type: 'block'},
-        {type: 'image', options: {hotspot: true}, fields: richImageFields},
-      ],
+      of: portableBodyOf,
     }),
     ...seoFields,
   ],

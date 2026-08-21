@@ -2,11 +2,8 @@ import {defineField, defineType} from 'sanity'
 import {seoFields} from './seoFields'
 import {iconField} from './objects/iconField'
 import {richImageFields} from './objects/sharedObjects'
+import {portableBodyOf} from './objects/portableBody'
 
-const bodyOf = [
-  {type: 'block'},
-  {type: 'image', options: {hotspot: true}, fields: richImageFields},
-]
 
 export const serviceType = defineType({
   name: 'service',
@@ -67,7 +64,7 @@ export const serviceType = defineType({
       name: 'body',
       title: 'Content',
       type: 'array',
-      of: bodyOf,
+      of: portableBodyOf,
     }),
     ...seoFields,
   ],
