@@ -767,16 +767,6 @@ export const siteHeaderDoc = {
         {label: 'Tiles & Gypsum', href: '/tiles-gypsum/', openInNewTab: false},
       ],
     },
-    {
-      label: 'Categories',
-      href: '/categories/',
-      openInNewTab: false,
-      children: categories.map((c) => ({
-        label: c.title,
-        href: `/categories/${c.slug}/`,
-        openInNewTab: false,
-      })),
-    },
     {label: 'About Us', href: '/about/', openInNewTab: false, children: []},
     {label: 'Why Choose Us', href: '/why-choose-us/', openInNewTab: false, children: []},
     {label: 'Service Areas', href: '/service-areas/', openInNewTab: false, children: []},
